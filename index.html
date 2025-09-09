@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar Family Planning Counselors - Reporting Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Main Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-left">
+                        <h1>
+                            <i class="fas fa-chart-line"></i>
+                            <div class="title-bilingual">
+                                <div class="title-english">Bihar Family Planning Counselors - Reporting Dashboard</div>
+                                <div class="title-hindi">बिहार परिवार नियोजन परामर्शदाता - रिपोर्टिंग डैशबोर्ड</div>
+                            </div>
+                        </h1>
+                        <div class="current-datetime" id="current-datetime">
+                            <i class="fas fa-clock"></i>
+                            <span>September 9, 2025, 10:00 AM IST</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="language-toggle" id="language-toggle">
+                            <i class="fas fa-language"></i>
+                            <span>हिंदी</span>
+                        </button>
+                        <div class="user-profile">
+                            <div class="profile-info">
+                                <div class="profile-name">Admin User</div>
+                                <div class="profile-role">State Coordinator</div>
+                            </div>
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top Filter Bar -->
+        <section class="filter-bar">
+            <div class="container">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="district-filter" class="form-label">District</label>
+                        <select id="district-filter" class="form-control">
+                            <option value="">All Districts</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="block-filter" class="form-label">Block</label>
+                        <select id="block-filter" class="form-control" disabled>
+                            <option value="">Select Block</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="facility-filter" class="form-label">Facility</label>
+                        <select id="facility-filter" class="form-control" disabled>
+                            <option value="">Select Facility</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="counselor-filter" class="form-label">Counselor</label>
+                        <select id="counselor-filter" class="form-control" disabled>
+                            <option value="">Select Counselor</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="month-filter" class="form-label">Reporting Month</label>
+                        <select id="month-filter" class="form-control">
+                            <option value="2025-08" selected>August 2025</option>
+                            <option value="2025-07">July 2025</option>
+                            <option value="2025-06">June 2025</option>
+                            <option value="2025-05">May 2025</option>
+                            <option value="2025-04">April 2025</option>
+                        </select>
+                    </div>
+                    <div class="export-group">
+                        <button class="btn btn--secondary btn--sm export-btn" id="export-excel">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="btn btn--secondary btn--sm export-btn" id="export-pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <!-- Left Panel - Interactive Bihar Map -->
+                    <div class="map-panel">
+                        <div class="card map-card">
+                            <div class="card__body">
+                                <h3>Bihar State Interactive Map</h3>
+                                <div class="map-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color green"></div>
+                                        <span>80%+ Reported</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color yellow"></div>
+                                        <span>50-80% Reported</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color red"></div>
+                                        <span>&lt;50% Reported</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color gray"></div>
+                                        <span>No Data</span>
+                                    </div>
+                                </div>
+                                <div class="bihar-map" id="bihar-map">
+                                    <!-- Map regions will be dynamically generated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Panel - Key Metrics -->
+                    <div class="metrics-panel">
+                        <div class="metrics-grid">
+                            <div class="metric-card total-counselors">
+                                <div class="metric-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-value" id="total-counselors">442</div>
+                                    <div class="metric-label">Total Counselors</div>
+                                </div>
+                            </div>
+                            <div class="metric-card reports-submitted">
+                                <div class="metric-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-value" id="reports-submitted">285</div>
+                                    <div class="metric-label">Reports Submitted</div>
+                                </div>
+                            </div>
+                            <div class="metric-card pending-reports">
+                                <div class="metric-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-value" id="pending-reports">157</div>
+                                    <div class="metric-label">Pending Reports</div>
+                                </div>
+                            </div>
+                            <div class="metric-card reporting-rate">
+                                <div class="metric-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="metric-content">
+                                    <div class="metric-value" id="reporting-rate">64.5%</div>
+                                    <div class="metric-label">Reporting Rate</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prominent Reporting Statistics Button -->
+                        <div class="reporting-stats-container">
+                            <button class="reporting-stats-button" id="reporting-stats-button">
+                                <div class="button-glow"></div>
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reporting Statistics</span>
+                                <div class="button-pulse"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel - Quick Stats -->
+                    <div class="stats-panel">
+                        <div class="card stats-card">
+                            <div class="card__header">
+                                <h4>Top 5 Performing Districts</h4>
+                            </div>
+                            <div class="card__body">
+                                <div class="district-performance" id="district-performance">
+                                    <!-- Top performing districts will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card timeline-card">
+                            <div class="card__header">
+                                <h4>Recent Submissions</h4>
+                            </div>
+                            <div class="card__body">
+                                <div class="recent-timeline" id="recent-timeline">
+                                    <!-- Recent submissions will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card alerts-card">
+                            <div class="card__header">
+                                <h4>Alerts & Notifications</h4>
+                            </div>
+                            <div class="card__body">
+                                <div class="alert-item warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>157 counselors have not submitted reports</span>
+                                </div>
+                                <div class="alert-item info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Monthly deadline: September 15, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Analytics Charts -->
+        <section class="analytics-section">
+            <div class="container">
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>District-wise Reporting Trends</h4>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="district-trends-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Monthly Reporting Timeline</h4>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="monthly-timeline-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Facility Type Distribution</h4>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="facility-distribution-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reporting Statistics Modal -->
+        <div class="modal hidden" id="reporting-modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content reporting-modal-content">
+                <div class="modal-header">
+                    <h3>Reporting Statistics - August 2025</h3>
+                    <button class="modal-close" id="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tabs">
+                        <button class="tab-button active" data-tab="reported">
+                            <i class="fas fa-check-circle"></i>
+                            Reported Counselors
+                            <span class="tab-count green" id="reported-tab-count">285</span>
+                        </button>
+                        <button class="tab-button" data-tab="pending">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Pending Reports
+                            <span class="tab-count red" id="pending-tab-count">157</span>
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="reported-tab">
+                        <div class="tab-header">
+                            <div class="search-controls">
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search counselors..." id="reported-search">
+                                </div>
+                                <button class="btn btn--secondary btn--sm" id="export-reported">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="counselor-table">
+                            <table class="data-table" id="reported-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>District</th>
+                                        <th>Block</th>
+                                        <th>Facility</th>
+                                        <th>Submission Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reported-tbody">
+                                    <!-- Reported counselors data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="pending-tab">
+                        <div class="tab-header">
+                            <div class="search-controls">
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search counselors..." id="pending-search">
+                                </div>
+                                <div class="bulk-actions">
+                                    <button class="btn btn--primary btn--sm" id="bulk-reminder">
+                                        <i class="fas fa-envelope"></i> Send Bulk Reminder
+                                    </button>
+                                    <button class="btn btn--secondary btn--sm" id="export-pending">
+                                        <i class="fas fa-download"></i> Export
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="counselor-table">
+                            <table class="data-table" id="pending-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>District</th>
+                                        <th>Block</th>
+                                        <th>Facility</th>
+                                        <th>Mobile</th>
+                                        <th>Email</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pending-tbody">
+                                    <!-- Pending counselors data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Tooltip -->
+        <div class="map-tooltip" id="map-tooltip">
+            <div class="tooltip-header" id="tooltip-header"></div>
+            <div class="tooltip-stats">
+                <div class="tooltip-stat">
+                    <span>Total:</span>
+                    <span id="tooltip-total">0</span>
+                </div>
+                <div class="tooltip-stat">
+                    <span>Reported:</span>
+                    <span id="tooltip-reported">0</span>
+                </div>
+                <div class="tooltip-stat">
+                    <span>Rate:</span>
+                    <span id="tooltip-rate">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
